@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Casas–Alvero for prime powers and twice prime powers
+  description: >
+    A monic polynomial over a characteristic-zero field that shares a factor with
+    each lower Hasse derivative is a power of a linear polynomial when its degree
+    is a prime power or twice a prime power. In characteristic p, the polynomial
+    X^(p+1) - X^p gives a counterexample.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.AC", "math.AG"]
+sources:
+  - title: The Casas-Alvero conjecture for infinitely many degrees
+    authors:
+      - Hans-Christian Graf von Bothmer
+      - Oliver Labs
+      - Josef Schicho
+      - Christiaan van de Woestijne
+    id: "https://arxiv.org/abs/math/0605090"
+    type: article
+    location: J. Algebra 316 (2007), 224–230
+    relationship: formalizes
+  - title: Casas-Alvero Conjecture
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/CasasAlvero.lean"
+    type: formal statements
+    license: "Apache-2.0"
+    relationship: other
+    note: The two property definitions and three theorem signatures are reproduced from this file. All proof bodies were written independently using Mathlib.
+automation:
+  methods:
+    - method: agent
+      framework: Codex in Orca
+      models: ["gpt-6.2-astra"]
+status:
+  scope: Three degree-specific statements in the CasasAlvero namespace.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: CasasAlvero.casas_alvero.prime_power
+      file: CasasAlvero/Degrees.lean
+      comparator_config: comparator.json
+    - declaration: CasasAlvero.casas_alvero.double_prime_power
+      file: CasasAlvero/Degrees.lean
+      comparator_config: comparator.json
+    - declaration: CasasAlvero.casas_alvero.positive_char_counterexample
+      file: CasasAlvero/Counterexample.lean
+      comparator_config: comparator.json
+fidelity:
+  divergences: The characteristic-zero proof specializes normalized roots using a valuation ring over p. The paper specializes a weighted projective scheme.
+review:
+  status: self-assessed
+alignment:
+  namespace: CasasAlvero
+  statements:
+    - source: FormalConjectures/Paper/CasasAlvero.lean
+      lean: CasasAlvero.casas_alvero.prime_power
+      module: Solution
+    - source: FormalConjectures/Paper/CasasAlvero.lean
+      lean: CasasAlvero.casas_alvero.double_prime_power
+      module: Solution
+    - source: FormalConjectures/Paper/CasasAlvero.lean
+      lean: CasasAlvero.casas_alvero.positive_char_counterexample
+      module: Solution

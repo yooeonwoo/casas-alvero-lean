@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CasasAlvero.casas_alvero.prime_power",
+    "CasasAlvero.casas_alvero.double_prime_power",
+    "CasasAlvero.casas_alvero.positive_char_counterexample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
