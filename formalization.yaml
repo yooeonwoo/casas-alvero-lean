@@ -34,6 +34,18 @@ automation:
     - method: agent
       framework: Codex in Orca
       models: ["gpt-6.2-astra"]
+      tool_setup: "Local Lean 4.35.0-rc2 toolchain, Mathlib, Lake Comparator, NanoDa, con-ron, and leanchecker."
+      prompting_notes: >-
+        Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex in Orca,
+        gpt-6.2-astra) read the 2007 Graf von Bothmer–Labs–Schicho–van de Woestijne paper and the
+        pinned Formal Conjectures file and drafted all Lean 4 proof modules in CasasAlvero/, the
+        Challenge/Solution wrappers, and verification scripts. The human maintainer selected the
+        target problem, supplied the pinned upstream specification and originality/standard-axiom
+        constraints, and directed packaging and verification.
+  notes: >-
+    Proof modules were authored with Codex in Orca (gpt-6.2-astra) under human maintainer
+    direction and verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator
+    across the Lean, NanoDa, and con-ron kernels.
 status:
   scope: Three degree-specific statements in the CasasAlvero namespace.
   sorry_count: 0
@@ -53,6 +65,16 @@ fidelity:
   divergences: The characteristic-zero proof specializes normalized roots using a valuation ring over p. The paper specializes a weighted projective scheme.
 review:
   status: self-assessed
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked byte-for-byte statement
+    and definition fidelity against FormalConjectures/Paper/CasasAlvero.lean (commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb), Mathlib-only source originality, zero-sorry
+    completeness outside Challenge.lean, standard axioms only (propext, Classical.choice,
+    Quot.sound), and independent kernel verification via lake build, leanchecker, and Palomar
+    Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical
+    referee has reviewed the proof.
 alignment:
   namespace: CasasAlvero
   statements:
